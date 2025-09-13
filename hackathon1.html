@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Finance Manager</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    header h1 {
+      font-size: 2.8rem;
+      margin-bottom: 8px;
+      background: linear-gradient(90deg, #ff512f, #dd2476);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      width: 100%;
+      max-width: 1000px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.4s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      color: #ffe57f;
+    }
+
+    canvas {
+      width: 100% !important;
+      height: 180px !important;
+    }
+
+    .btn {
+      margin-top: 25px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 25px;
+      background: linear-gradient(45deg, #11998e, #38ef7d);
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 15px #38ef7d;
+    }
+
+    footer {
+      margin-top: 35px;
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>💰 Student Finance Manager</h1>
+    <p>Track expenses, predict spending, and achieve your goals with smart insights.</p>
+  </header>
+
+  <div class="dashboard">
+    <div class="card">
+      <h3>📊 Expense Breakdown</h3>
+      <canvas id="expenseChart"></canvas>
+    </div>
+    <div class="card">
+      <h3>📈 Spending Trend</h3>
+      <canvas id="trendChart"></canvas>
+    </div>
+    <div class="card">
+      <h3>🎯 Goal Tracking</h3>
+      <p>Monthly Savings Goal: <strong>$500</strong></p>
+      <progress value="320" max="500"></progress>
+      <p><em>64% achieved</em></p>
+    </div>
+    <div class="card">
+      <h3>🔔 Budget Alerts</h3>
+      <p>You’re close to exceeding your <strong>Food Budget</strong> this month!</p>
+    </div>
+  </div>
+
+  <button class="btn" onclick="notifyUser()">Get AI Spending Prediction</button>
+
+  <footer>
+    © 2025 Student Finance Manager | Smart AI Dashboard
+  </footer>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    // Expense Pie Chart
+    const ctx1 = document.getElementById("expenseChart");
+    new Chart(ctx1, {
+      type: "pie",
+      data: {
+        labels: ["Food", "Transport", "Rent", "Entertainment", "Others"],
+        datasets: [{
+          data: [200, 100, 400, 150, 50],
+          backgroundColor: ["#ff6b6b", "#4ecdc4", "#1a535c", "#ffe66d", "#ff9f1c"]
+        }]
+      }
+    });
+
+    // Spending Trend Line Chart
+    const ctx2 = document.getElementById("trendChart");
+    new Chart(ctx2, {
+      type: "line",
+      data: {
+        labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+        datasets: [{
+          label: "Spending ($)",
+          data: [450, 380, 500, 470, 520, 410],
+          borderColor: "#ffda79",
+          backgroundColor: "rgba(255,218,121,0.4)",
+          fill: true,
+          tension: 0.3
+        }]
+      }
+    });
+
+    // Button Notification
+    function notifyUser() {
+      alert("📢 AI Prediction: Your spending next month may increase by 12% on Food. Adjust your budget!");
+    }
+  </script>
+</body>
+</html>
